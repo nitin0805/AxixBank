@@ -3,7 +3,7 @@ from langchain_community.chat_models import ChatOllama
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
-llm = ChatOllama(model="qwen2.5:0.5b", temperature=0)
+llm = ChatOllama(model="qwen2.5:0.5b", temperature=0, base_url="http://127.0.0.1:11434")
 
 async def get_top_topics():
     """Analyze query_cache to find top 3 queried topics."""

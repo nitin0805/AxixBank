@@ -5,6 +5,7 @@ import LoginPage from './pages/LoginPage';
 import ChatbotPage from './pages/ChatbotPage';
 import TrackerPage from './pages/TrackerPage';
 import PersonaPage from './pages/PersonaPage';
+import { LoaderProvider } from './components/Loader';
 import './App.css';
 
 const ProtectedRoute = ({ children }) => {
@@ -17,36 +18,38 @@ const ProtectedRoute = ({ children }) => {
 
 function App() {
   return (
-    <div className="app-wrapper">
-      <Navbar />
-      <Routes>
-        <Route path="/" element={<LoginPage />} />
-        <Route 
-          path="/chatbot" 
-          element={
-            <ProtectedRoute>
-              <ChatbotPage />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="/tracker" 
-          element={
-            <ProtectedRoute>
-              <TrackerPage />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="/persona" 
-          element={
-            <ProtectedRoute>
-              <PersonaPage />
-            </ProtectedRoute>
-          } 
-        />
-      </Routes>
-    </div>
+    <LoaderProvider>
+      <div className="app-wrapper">
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<LoginPage />} />
+          <Route 
+            path="/chatbot" 
+            element={
+              <ProtectedRoute>
+                <ChatbotPage />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/tracker" 
+            element={
+              <ProtectedRoute>
+                <TrackerPage />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/persona" 
+            element={
+              <ProtectedRoute>
+                <PersonaPage />
+              </ProtectedRoute>
+            } 
+          />
+        </Routes>
+      </div>
+    </LoaderProvider>
   );
 }
 

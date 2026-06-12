@@ -1,0 +1,138 @@
+.loader-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.6); /* Sleek dark backdrop overlay */
+  backdrop-filter: blur(8px); /* Premium glassmorphism blur */
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999; /* Higher than everything else */
+  animation: fadeInOverlay 0.3s ease-out forwards;
+}
+
+@keyframes fadeInOverlay {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.loader-container {
+  background: rgba(255, 255, 255, 0.92);
+  padding: 3rem;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 380px;
+  width: 90%;
+  position: relative;
+  text-align: center;
+  animation: scaleInLoader 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes scaleInLoader {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Premium dual-ring glow spinner */
+.loader-ring {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 30%, #811742);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), black calc(100% - 7px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 8px), black calc(100% - 7px));
+  animation: loaderSpin 1.2s linear infinite;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+/* Secondary glow dot inside the spinner */
+.loader-ring::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 36px;
+  width: 8px;
+  height: 8px;
+  background-color: #ae285d;
+  border-radius: 50%;
+  box-shadow: 0 0 12px 4px #ae285d, 0 0 20px 8px #811742;
+}
+
+@keyframes loaderSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Pulse animation circle behind spinner */
+.loader-pulse-circle {
+  position: absolute;
+  top: 3rem; /* Aligns perfectly with the spinner */
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #811742;
+  opacity: 0.12;
+  animation: pulseScale 2s infinite ease-in-out;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes pulseScale {
+  0% {
+    transform: scale(1);
+    opacity: 0.15;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.15;
+  }
+}
+
+/* Elegant text styling */
+.loader-title {
+  color: #1a1a1a;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.2px;
+}
+
+.loader-subtitle {
+  color: #555;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  animation: pulseText 1.5s infinite ease-in-out;
+}
+
+@keyframes pulseText {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}

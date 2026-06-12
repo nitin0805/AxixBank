@@ -3,8 +3,8 @@ from langchain_community.embeddings import OllamaEmbeddings
 import numpy as np
 from datetime import datetime
 
-embeddings_model = OllamaEmbeddings(model="nomic-embed-text")
-SIMILARITY_THRESHOLD = 0.99
+embeddings_model = OllamaEmbeddings(model="nomic-embed-text", base_url="http://127.0.0.1:11434")
+SIMILARITY_THRESHOLD = 0.85
 
 async def check_cache(query: str):
     """Check if a semantically similar query exists in the query_cache."""
@@ -39,11 +39,12 @@ async def check_cache(query: str):
             return results[0]["answer"]
     except Exception as e:
         print(f"Cache search error (maybe index not created?): {e}")
-        # Fallback to exact match
-        exact_match = await collection.find_one({"query": query})
-        if exact_match:
-            print("Exact match cache HIT")
-            return exact_match["answer"]
+
+    # Fallback to exact match: executes if aggregate fails, has no results, or has a low similarity score
+    exact_match = await collection.find_one({"query": query})
+    if exact_match:
+        print("Exact match cache HIT")
+        return exact_match["answer"]
             
     return None
 

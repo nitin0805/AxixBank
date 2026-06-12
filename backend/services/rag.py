@@ -6,7 +6,7 @@ from services.ingestion import get_vector_store
 from services.tracker import count_tokens
 
 # Use qwen2.5:0.5b for testing as it's smaller
-llm = ChatOllama(model="qwen2.5:0.5b", temperature=0)
+llm = ChatOllama(model="qwen2.5:0.5b", temperature=0, base_url="http://127.0.0.1:11434")
 
 system_prompt = (
     "You are an assistant for Axis Bank's policy query answering. "

@@ -98,9 +98,21 @@ const ChatbotPage = () => {
             <div key={i} className={`message ${m.type}`}>
               <div className="message-bubble">
                 {m.text}
-                {m.type === 'bot' && m.tokens > 0 && (
-                  <div className="msg-meta">
-                    Tokens: {m.tokens} {m.cached && "(Cached)"}
+                {m.type === 'bot' && (m.tokens > 0 || m.cached) && (
+                  <div className="msg-meta" style={{ display: 'flex', gap: '8px', alignItems: 'center', marginTop: '4px', fontSize: '0.75rem', opacity: 0.8 }}>
+                    {m.tokens > 0 && <span>Tokens: {m.tokens}</span>}
+                    {m.cached && (
+                      <span className="cached-badge" style={{ 
+                        backgroundColor: '#811742', 
+                        color: 'white', 
+                        padding: '2px 6px', 
+                        borderRadius: '4px', 
+                        fontWeight: 'bold',
+                        fontSize: '0.7rem'
+                      }}>
+                        Cached
+                      </span>
+                    )}
                   </div>
                 )}
               </div>
